@@ -1,4 +1,4 @@
-The GridPP DIRAC instance has been in production for a good number of years now; as it is common most talks and publications date from the time the GridPP DIRAC instance was new.
+The GridPP DIRAC instance has been in production for a good number of years now; as it is common most publications date from the time the GridPP DIRAC instance was new.
 
 == Talks ==
 * Bauer D, Fayer S, Martyniak J, DIRAC and RUCIO Workshop 2023, [GridPP DIRAC Status](https://indico.cern.ch/event/1252369/contributions/5515387/)
