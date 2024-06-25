@@ -1,8 +1,8 @@
 So you need to patch things .....
 
-### Installing a UI in development mode
+### Installing a UI in development mode ###
 
-Example: Testing the branch 'comdirac_merge' agaist diracdev.
+Example: Testing the branch 'comdirac_merge' against diracdev.
 
 <pre>
 git clone git@github.com:ic-hep/DIRAC.git
@@ -19,7 +19,7 @@ dirac-configure -F -S GridPP -C dips://diracdev.grid.hep.ph.ic.ac.uk:9135/Config
 </pre>
 
 
-### Building readthedocs locally
+### Building readthedocs locally ###
 <pre>
 source diracos/diracosrc
 cd DIRAC/docs/source
@@ -31,14 +31,14 @@ python -m sphinx -T -E -W --keep-going -b html -d _build/doctrees -D language=en
 When finished copy the html directory somewhere easily accessible by the internet.
 
 
-### pylint
+### pylint ###
 <pre>
 pylint-3 --rcfile .pylintrc src/DIRAC/Interfaces/scripts/dls.py
 </pre>
 Not ideal, but will catch most problems.
 
 
-### Blacking your files (low key approach)
+### Blacking your files (low key approach) ###
 
 File to be formatted: src/DIRAC/Interfaces/scripts/dls.py
 This is for v8 onwards, so we are only interested in py3.
@@ -55,7 +55,7 @@ git diff src/DIRAC/Interfaces/scripts/dls.py
 All good ? Now push your changes back to git.
 
 
-### New as of Oct 2022: pyupgrade
+### New as of Oct 2022: pyupgrade ###
 
 <pre>
 source diracos/diracosrc
@@ -70,7 +70,7 @@ git diff src/DIRAC/Interfaces/scripts/dls.py
 Now decide whether to accept the re-write or do something even more clever.
 
 
-### Committing code back to DIRAC
+### Committing code back to DIRAC ###
 
 A note on DIRAC commit messages: These must start with "fix:", "feat:" or "docs:".
 
