@@ -2,6 +2,10 @@ Welcome to the gridpp-dirac-users wiki!
 
 For users of the GridPP DIRAC instance, please refer to our [quick introduction](https://github.com/ic-hep/gridpp-dirac-users/wiki/GridPP-DIRAC:-A-quick-introduction) and the links contained therein.
 
-Documentation provided by the [DIRAC project](https://dirac.readthedocs.io/en/latest/).
+Additional documentation provided by the [DIRAC project](https://dirac.readthedocs.io/en/latest/).
+
+Contact the core DIRAC developers directly [on github](https://github.com/DIRACGrid/DIRAC/discussions).
+
+
 
 
