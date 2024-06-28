@@ -14,6 +14,10 @@ Token Rollout: [IAM servers and ClientIDs](https://github.com/ic-hep/gridpp-dira
 
 ### Maintaining the GridPP DIRAC server ###
 
+[Maintaining](https://github.com/ic-hep/gridpp-dirac-users/wiki/Maintaining-the-GridPPP-DIRAC-server) the GridPP DIRAC server
+
+Setting up a UI/server in [development mode](https://github.com/ic-hep/gridpp-dirac-users/wiki/Setting-up-DIRAC-in-development-mode)
+
 
 
 
