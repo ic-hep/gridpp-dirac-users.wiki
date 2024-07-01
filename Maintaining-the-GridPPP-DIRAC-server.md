@@ -1,25 +1,27 @@
-== Hardware ==
-The Imperial dirac server consists of 4 machines: <br>
-dirac01 (configuration server, main dirac server) <br>
-dirac02 (second dirac server, for load balancing etc) <br>
+**Hardware**
+
+The Imperial DIRAC server consists of 4 machines: <br>
+dirac01 (configuration server, main DIRAC server) <br>
+dirac02 (second DIRAC server, for load balancing etc) <br>
 diracdb (hosts the databases) <br>
 diracweb (hosts the webserver) <br>
 
-== Restarting dirac ==
-To restart dirac: <br>
-as 'dirac' in /opt/dirac/:
+### Restarting DIRAC ###
+To restart DIRAC: <br>
+as user 'dirac' in /opt/dirac/:
 <pre>
 killall -SIGHUP runsvdir
 source bashrc
 runsvdir /opt/dirac/startup &
 </pre>
 
-== Updating the dirac install ==
-Note: dirac01 and dirac02 should always run the same version of the dirac software. Whatever you do it helps having a clean shell without the cursed bashrc having been invoked. <br>
+### Updating the DIRAC install ###
+Note: dirac01 and dirac02 should always run the same version of the DIRAC software. Whatever you do it helps having a clean shell without the cursed bashrc having been invoked. <br>
 <pre>
 cd /opt/dirac/DIRAC
 git status
-git pull
+git fetch
+git checkout v8.0.48 (pick the correct version)
 find . -iname '*.pyo' -delete
 [restart dirac]
 </pre>
@@ -31,15 +33,13 @@ git pull
 find . -iname '*.pyo' -delete
 [restart dirac]
 </pre>
-Note that for new dirac commands ('dirac-populate-component-db'), only the relevant python files are downloaded. To make the actual commands run:
+
+Note that for new DIRAC commands ('dirac-populate-component-db'), only the relevant python files are downloaded. To make the actual commands run:
 <pre>
 dirac-deploy-scripts
 </pre>
-New versions of the Externals and lcgBundles can be found here:
-[http://diracproject.web.cern.ch/diracproject/tars/], 
-[http://diracproject.web.cern.ch/diracproject/lcgBundles/]
 
-== Update the pilot and diracos version ==
+### Update the pilot and diracos version ###
 The pilot version is specified here: Operations -> GridPP -> Pilot <br>
 
 <pre>
@@ -55,30 +55,31 @@ The pilot version is specified here: Operations -> GridPP -> Pilot <br>
 9. install from your local branch: pip install -e DIRAC[server] (for UI: pip install -e DIRAC)
 10. install the rest of it: pip install -e GridPPDIRAC;  pip install -e WebAppDIRAC
 </pre>
-python2: diracos: quietly copy off cvmfs from the lx machines across to the dirac node: /cvmfs/dirac.egi.eu/installSource/ <br>
-python2: Which externals versions goes with which dirac version can be found [https://raw.githubusercontent.com/DIRACGrid/DIRAC/integration/releases.cfg here]. <br>
 
-== Check the logs ==
+
+### Check the logs ###
 Looking at a specific SiteDirector: <br>
 tail -f startup/WorkloadManagement_SiteDirectorGridPP/log/current <br>
-Local dirac code: <br>
+Local DIRAC code: <br>
 tail -f /opt/dirac/startup/Configuration_AutoBdii2CSAgent/log/current <br>
 
 
-== Adding a new VO ==
+### Adding a new VO ###
 (example taken from the LZ VO, from memory, so probably incomplete) <br>
 on dirac01: <br>
 add VO to /etc/vomses and /etc/grid-security/vomsdir  (as root) <br>
 
 on the webinterface (as dirac_admin): <br>
-Registry -> Groups: create lz_pilot and lz_user with all options. Add dirac pilot user to the pilot group. <br>
+```
+Registry -> Groups: create lz_pilot and lz_user with all options. Add dirac pilot user to the pilot group. 
 Registry -> VO: add lz with all options and subfolder VOMSServers <br>
-Registry -> VOMS -> Mapping: add lz_user (note: we fill the pilot group by hand as we don't want the userandgroups script to fill it automatically)<br>
-Registry -> VOMS -> URLs: add lz folder with all options <br>
-Operations: add lz folder with all options <br>
-Systems -> WorkLoadManagement -> Production -> Agents: add folder SiteDirectorLz with all options <br>
+Registry -> VOMS -> Mapping: add lz_user (note: we fill the pilot group by hand as we don't want the userandgroups script to fill it automatically)
+Registry -> VOMS -> URLs: add lz folder with all options 
+Operations: add lz folder with all options 
+Systems -> WorkLoadManagement -> Production -> Agents: add folder SiteDirectorLz with all options
+```
 
-Make a SiteDirector (from a dirac ui): <br>
+Make a SiteDirector (from a DIRAC ui): <br>
 <pre>
 source bashrc
 dirac-proxy-init -g dirac_admin
@@ -89,7 +90,7 @@ agent WorkloadManagement_SiteDirectorLsst is installed, runit status: Run
 
 Restart the UsersAndGroups Agent to populate the new groups.<br/>
 Once the VO configuration is complete restart the BDII2CS agent. <br/>
-In fact it's probably best to restart dirac and to be done with it... </br> 
+In fact it's probably best to restart DIRAC and to be done with it... </br> 
 
 (Obsolete in v7r3) Upload a pilot proxy (on dirac01 as 'dirac'): <br>
 <pre>
@@ -108,37 +109,41 @@ ls -l
 
 If a new VO adds new sites, make sure to enable them (from a dirac ui): dirac-admin-allow-site LCG.MA-01-CNRST.ma "magrid1"
 
-== Registering a file in the dirac file catalogue ==
-For those situations when a file is on an SE but not in the dirac file catalogue.... <br>
-* File copied to SE without dirac involvement: <br>
-gfal-copy-vvv -b -D srmv2 somefile srm://gfe02.grid.hep.ph.ic.ac.uk:8443/srm/managerv2?SFN=/pnfs/hep.ph.ic.ac.uk/data/comet/comet.j-parc.jp/user/daniela.bauer/some.test.file <br>
-[...]<br>
-# streams: 1 <br>
-       941720 bytes   3628.98 KB/sec avg   3628.98 KB/sec inst <br>
+### Registering a file in the DIRAC file catalogue ###
 
-* Register the file by hand <br>
+For those situations when a file is on an SE but not in the DIRAC file catalogue.... <br>
+* File copied to SE without DIRAC involvement: <br>
+```gfal-copy-vvv -b -D srmv2 somefile srm://gfe02.grid.hep.ph.ic.ac.uk:8443/srm/managerv2?SFN=/pnfs/hep.ph.ic.ac.uk/data/comet/comet.j-parc.jp/user/daniela.bauer/some.test.file ```
+
+```[...]```
+
+```# streams: 1```
+       ```941720 bytes   3628.98 KB/sec avg   3628.98 KB/sec inst```
+
+* Register the file by hand 
 [on dirac ui] <br>
 dirac-dms-filecatalog-cli <br>
 FC:/> register file /comet.j-parc.jp/user/daniela.bauer/some.test.file srm://gfe02.grid.hep.ph.ic.ac.uk:8443/srm/managerv2?SFN=/pnfs/hep.ph.ic.ac.uk/data/comet.j-parc.jp/user/daniela.bauer/some.test.file 941720 UKI-LT2-IC-HEP-disk <br>
 File successfully added to the catalog <br>
 exit <br>
 
-* To check if it worked, on the dirac ui: <br>
+* To check if it worked, on the DIRAC ui: <br>
 dirac-dms-get-file /comet.j-parc.jp/user/daniela.bauer/some.test.file
 
-== Enable/Ban a site ==
-On a dirac ui: <br>
-source bashrc <br>
+### Enabling and Banning ###
+* Enable/Ban a site
+On a DIRAC ui: <br>
+source diracos/diracosrc <br>
 dirac-proxy-init -g dirac_admin <br>
 dirac-admin-allow-site LCG.RAL-LCG2.uk "Test" <br>
 dirac-admin-ban-site LCG.RAL-LCG2.uk "Test" <br>
 
-== Ban a CE, rather than a site ==
-* Systems ->Configuration -> Agents -> AutoBdii2CSAgent -> BannedCEs
-* Restart the AutoBdii2CSAgent
+* Ban a CE, rather than a site
+ * Systems ->Configuration -> Agents -> AutoBdii2CSAgent -> BannedCEs
+ * Restart the AutoBdii2CSAgent
 
 
-== Install a new database/service etc ==
+### Install a new database/service etc ###
 On a dirac UI of your choice...
 <pre>
 source bashrc
@@ -161,20 +166,15 @@ and then edit etc/dirac.cfg and add ExtraModules = GridPP
 [diracdev.grid.hep.ph.ic.ac.uk]> install agent Configuration UsersAndGroupsAgent
 </pre>
 
-== Ports ==
-{|
-|9152 
-|Framework/ProxyManager
-|-
-|9162 
-|Framework/SystemAdministrator 
-|-
-|}
+### Ports ###
+
+Framework/ProxyManager: 9152<br>
+Framework/SystemAdministrator: 9162
 
 
-== Enabling Unit Tests ==
-Needs: [https://github.com/ic-hep/GridPPDIRAC/blob/master/.travis.yml travis.yml], [https://github.com/ic-hep/GridPPDIRAC/blob/master/pytest.ini pytest.ini], [https://github.com/ic-hep/GridPPDIRAC/blob/master/requirements.txt requirements.txt] and files ending in _test e.g. [https://github.com/ic-hep/GridPPDIRAC/blob/master/FrameworkSystem/Agent/HelloWorldAgent_test.py HelloWorldAgent_test.py] <br>
+### Enabling Unit Tests ###
+Needs: [travis.yml](https://github.com/ic-hep/GridPPDIRAC/blob/master/.travis.yml), [pytest.ini](https://github.com/ic-hep/GridPPDIRAC/blob/master/pytest.ini), [requirements.txt](https://github.com/ic-hep/GridPPDIRAC/blob/master/requirements.txt) and files ending in _test e.g. [HelloWorldAgent_test.py](https://github.com/ic-hep/GridPPDIRAC/blob/master/FrameworkSystem/Agent/HelloWorldAgent_test.py) <br>
 
-[https://travis-ci.org/ic-hep/GridPPDIRAC GridPPDIRAC] on travis (use GitHub to log in).
+[GridPPDIRAC](https://travis-ci.org/ic-hep/GridPPDIRAC) on travis (use GitHub to log in).
 <br><hr>
 
