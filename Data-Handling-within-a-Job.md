@@ -1,28 +1,39 @@
-==Glossary==
-VO: Virtual Organization. <br>
-LFN: Logical File Name: How DIRAC locates files. Must start with the VO name. <br>
+**Glossary**
+
+**VO**: Virtual Organization. <br>
+**LFN**: Logical File Name: How DIRAC locates files. Must start with the VO name. <br>
+**SE**: Storage Element <br>
+**JDL**: Job Description Language: How to tell DIRAC where you want your job and your output to go.
 
 Note: When DIRAC was developed it was assumed that the handling of the input and output data was done by the wrappers (i.e. specified in the JDL or the via the JobAPI). Users were not meant to use dirac-* tools inside their job. That doesn't mean you cannot do this, but some care needs to be taken wrt setup of the PATH and other environment variables. If you run into trouble, please ask the gridpp dirac support list.
+We recommend that you try out the inbuilt data management tools first to see if they are sufficient for your needs.
 
-= Dealing with Input data =
-== InputSandbox ==
-The InputSandbox can contain local files that you would like to ship with the job (try and stay below 10MB for this) and LFNs of data that you want to process within a job: <br>
-JDL Example: InputSandbox = {"diractest.sh", "LFN:/lz/user/dirac01.test/dirac01.testfile.txt"}; <br>
-API example: job.setInputSandbox(["diractest.sh", "LFN:/lz/user/dirac01.test/dirac01.testfile.txt"]) <br>
+### Dealing with Input data ###
+
+* **InputSandbox**
+
+The InputSandbox can contain local files that you would like to ship with the job (this is capped at 10MB) and LFNs of data that you want to process within a job: 
+<pre>
+JDL Example: InputSandbox = {"diractest.sh", "LFN:/lz/user/dirac01.test/dirac01.testfile.txt"}; 
+API example: job.setInputSandbox(["diractest.sh", "LFN:/lz/user/dirac01.test/dirac01.testfile.txt"])
+</pre> 
 LFNs must be indicated by the LFN pre-fix. 
 DIRAC will automatically stage the data to the worker node for you.
 
-== InputData ==
+* **InputData**
+
 Inputdata must be specified as an LFN (or list of LFNs), without any pre-fixes. <br>
-JDL Example: InputData = {"/lz/user/dirac01.test/dirac01.testfile.txt"}; <br>
-API Example: job.setInputData(['/lz/user/dirac01.test/dirac01.testfile.txt']) <br>
+<pre>
+JDL Example: InputData = {"/lz/user/dirac01.test/dirac01.testfile.txt"}; 
+API Example: job.setInputData(['/lz/user/dirac01.test/dirac01.testfile.txt']) 
+</pre>
 If you specify InputData (as opposed to InputSandbox) your jobs will only run at sites where the data is present. If you give a list of LFNs and no site hosts *all* of them DIRAC will return an error.
 DIRAC will automatically stage the data to the worker node for you.
 
-= Dealing with Output data =
-'''Note: Please ensure that you always specify the storage element you want your data to be written to.''' This must be a storage element you have write access to. We strongly recommend to upload a file to your chosen storage element by hand before you submit a job to check that the permissions on the storage element are set correctly. 
+### Dealing with Output data ###
+**Note: Please ensure that you always specify the storage element you want your data to be written to.** This must be a storage element you have write access to. We strongly recommend to upload a file to your chosen storage element by hand before you submit a job to check that the permissions on the storage element are set correctly. 
 
-==Using JDLs==
+**Using JDLs**
 
 * Specify OutputSE and OutputData <br /> Example: Your job produces files ending in txt and dat and you want all of these files to go to the storage element at Imperial:
 <pre>
@@ -36,7 +47,9 @@ testfile.1591886794.2.LCG.UKI-LT2-IC-HEP.uk.txt
 testfile.1591886794.LCG.UKI-LT2-IC-HEP.uk.dat
 testfile.1591886794.LCG.UKI-LT2-IC-HEP.uk.txt</pre>
 
-* '''Specify OutputSE, OutputData and OutputPath (recommended''')  <br /> Example:
+* **Specify OutputSE, OutputData and OutputPath (recommended)**  
+
+Example:
 <pre>
 OutputSE = "UKI-LT2-IC-HEP-disk";
 OutputPath = "/special_path";
@@ -64,14 +77,17 @@ dirac-dms-add-file /gridpp/daniela.bauer/outputexamples/txt/testfile1.txt testfi
         fi
     fi</pre>
 
-== Using the Python API ==
+**Using the Python API**
+
 This assumes you have a job object (do they call it that in python?):
 <pre>
 from DIRAC.Interfaces.API.Job import Job
-job = Job()</pre>
+job = Job()
+</pre>
 
 * Specify output storage element and output data only (wildcards possible). As above, output will appear in /voname/user/initial/your.dirac.username/[]/jobnumber.
-<pre>job.setOutputData(['*.txt', '*.dat'], outputSE='UKI-LT2-IC-HEP-disk')</pre>
+<pre>
+job.setOutputData(['*.txt', '*.dat'], outputSE='UKI-LT2-IC-HEP-disk')</pre>
 <pre>
 FC:/> ls /gridpp/user/d/daniela.bauer/0/718
 testfile.1592236946.2.LCG.UKI-LT2-IC-HEP.uk.txt
@@ -79,8 +95,9 @@ testfile.1592236946.LCG.UKI-LT2-IC-HEP.uk.dat
 testfile.1592236946.LCG.UKI-LT2-IC-HEP.uk.txt
 </pre>
 
-* '''Specify output storage element, directory and output data'''. 
-<pre>job.setOutputData(['*.txt', '*.dat'], outputSE='UKI-LT2-IC-HEP-disk', outputPath='/api/specialpath')</pre>
+* Specify output storage element, directory and output data. 
+<pre>
+job.setOutputData(['*.txt', '*.dat'], outputSE='UKI-LT2-IC-HEP-disk', outputPath='/api/specialpath')</pre>
 Your data will appear in 
 <pre>
 FC:/> ls /gridpp/user/d/daniela.bauer/api/specialpath/
@@ -102,7 +119,7 @@ FC:/> ls /gridpp/dbauer/testlfnapi/dat
 testfile.lfn3.dat
 </pre>
 
-* Do everything by hand. Oh dear. You can either keep doing it in your bash wrapper (if you have one) or - and I haven't tested this - if you wanted to write this in python, you probably want to start by looking at putAndRegister in the [https://github.com/DIRACGrid/DIRAC/blob/rel-v7r1/DataManagementSystem/Client/DataManager.py DataManagementSystem]. It might end up looking like something along these lines:
+* Do everything by hand. Oh dear. You can either keep doing it in your bash wrapper (if you have one) or - and I haven't tested this - if you wanted to write this in python, you probably want to start by looking at putAndRegister in the [DataManagementSystem](https://github.com/DIRACGrid/DIRAC/blob/rel-v8r0/src/DIRAC/DataManagementSystem/Client/DataManager.py). It might end up looking like something along these lines:
 <pre>
 from DIRAC.DataManagementSystem.Client.DataManager import DataManager
 dm = DataManager()
