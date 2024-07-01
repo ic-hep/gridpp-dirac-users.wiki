@@ -119,7 +119,7 @@ $ dirac-wms-job-get-output -f logfile
 
 A list of JDL parameters used by DIRAC can be found in the [DIRAC documentation](https://dirac.readthedocs.io/en/latest/UserGuide/GettingStarted/UserJobs/JDLReference/index.html).
 
-= DIRAC Job Execution Environment =
+### DIRAC Job Execution Environment ###
 
 Jobs running within DIRAC will start with an environment similar to the python3 DIRAC UI; this means that by default:
 * All dirac-* commands (such as dirac-dms-add-file) are available within job scripts.
@@ -129,8 +129,8 @@ Jobs running within DIRAC will start with an environment similar to the python3 
  
 It is recommended that you run one of your jobs locally while you have the DIRAC UI sourced and check that everything works before submitting to the grid. As always, if you find any problems you need help with, please contact the gridpp-dirac-users list.
 
-= Advanced job management =
-For any real work, we recommend that you develop your code against the DIRAC python API. Please also read the "Data Handling Within a Job" section before you produce any kind of data to be stored on a storage element (SE). We generally encourage to use DIRAC's inbuilt data management tools. 
+## Advanced job management ##
+For any real work, we recommend that you develop your code against the DIRAC python API (see below). Please also read the [data handling within a job](https://github.com/ic-hep/gridpp-dirac-users/wiki/Data-Handling-within-a-Job) page before you produce any kind of data to be stored on a storage element (SE). We generally encourage to use DIRAC's inbuilt data management tools. 
 
 ### Using the DIRAC API to submit a Job ###
 
