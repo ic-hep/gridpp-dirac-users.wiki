@@ -1,29 +1,42 @@
 Note: We don't have much experience with this yet. Use at your own risk and please report back, so we can improve the documentation. <br>
+The official DIRAC documentation on the topic can be found [here](https://dirac.readthedocs.io/en/latest/UserGuide/HowTo/DataManagement/metadata.html).
+
 The DIRAC FileCatalog has two types of Metadata:
-Metadata for files and for directories.
-Metadata should always be indexed. Unfortunately DIRAC currently allows you to create unindexed metadata. To avoid this, the correct procedure to create metadata is:
-<br>
-=== Through the CLI ===
+Metadata for files and for directories. <br>
+**Metadata should always be indexed.** Unfortunately DIRAC currently allows you to create unindexed metadata. To avoid this, the correct procedure to create metadata is:
+
+
+* **Through the CLI**
+
 For a file:
 <pre>
 dirac-dms-filecatalog-cli
+</pre>
 
 create index:
+<pre>
 FC:/gridpp/user/d/daniela.bauer>meta index -f testfiles int
 Added metadata field testfiles of type int
+</pre>
 
 show will show you all the tags available for your VO (here:gridpp) 
+<pre>
 FC:/gridpp/user/d/daniela.bauer>meta show
       FileMetaFields : {'testfiles': 'INT', 'experiment': 'VARCHAR(128)', 'JMMetaInt3': 'INT', 'JMMetaInt': 'INT'}
  DirectoryMetaFields : {'JMMetaInt2': 'INT'}
+</pre>
 
 attach metadata to files:
+
+<pre>
 FC:/gridpp/user/d/daniela.bauer>meta set test-man testfiles 1
 /gridpp/user/d/daniela.bauer/test-man {'testfiles': '1'}
 FC:/gridpp/user/d/daniela.bauer>meta set test-qmul testfiles 1
 /gridpp/user/d/daniela.bauer/test-qmul {'testfiles': '1'}
+</pre>
 
 find all files that are associated with a certain metadata tag:
+<pre>
 FC:/gridpp/user/d/daniela.bauer>find /gridpp testfiles=1
 Query: {'testfiles': 1}
 /gridpp/user/d/daniela.bauer/test-man
@@ -42,16 +55,18 @@ FC:/gridpp/user/d/daniela.bauer>meta show
 
 FC:/gridpp/user/d/daniela.bauer>meta set /gridpp/user/d/daniela.bauer testdir 1
 /gridpp/user/d/daniela.bauer {'testdir': '1'}
+</pre>
 
 'find' does not seems to work. Hrmpf.
 
 You can verify that the metadata is set on a directory by doing:
+<pre>
 FC:/> meta get /gridpp/user/d/daniela.bauer
             !testdir : 1
 
 </pre>
 
-=== Through the API ===
+* **Through the API**
 <pre>
 #!/usr/bin/env python
 """
@@ -86,4 +101,4 @@ if __name__ == "__main__":
   main()
 </pre>
 
-The official DIRAC documentation on the topic can be found [https://dirac.readthedocs.io/en/latest/UserGuide/HowTo/DataManagement/metadata.html here].
+
