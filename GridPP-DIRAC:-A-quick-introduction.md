@@ -23,7 +23,7 @@ chmod 400 userkey.pem (this is a security requirement)
 
 ### Basic Checks ### 
 To be able to use DIRAC you need to be registered with a VO and the DIRAC server. Once you are registered with a VO, this will be automatically propagated to the DIRAC server, but there can be a couple of hours before all systems have synchronised.
-To check that your registration is complete, please ensure that your certificate is correctly imported into your browser and go to the GridPP DIRAC server's [web interface](https://dirac.gridpp.ac.uk). In the bottom left corner, click the little '+' next to settings and check your grup. If this shows you as "visitor" and you cannot change this, you are not registered. In this case, please contact lcg-site-admin/at/imperial.ac.uk
+To check that your registration is complete, please ensure that your certificate is correctly imported into your browser and go to the GridPP DIRAC server's [web interface](https://dirac.gridpp.ac.uk). In the bottom left corner, click the little '+' next to settings and check your group. If this shows you as "visitor" and you cannot change this, you are not registered. In this case, please contact lcg-site-admin/at/imperial.ac.uk
 
 ### DIRAC client installation ### 
 If you do not want to install a client and have _cvmfs_ available on your machine you can do:
@@ -117,7 +117,7 @@ The jobs can also be monitored using the Web interface. Go to Jobs ->Job monitor
 $ dirac-wms-job-get-output -f logfile
 </pre>
 
-A list of JDL parameters used by DIRAC can be found in the (DIRAC documentation)[https://dirac.readthedocs.io/en/latest/UserGuide/GettingStarted/UserJobs/JDLReference/index.html].
+A list of JDL parameters used by DIRAC can be found in the [DIRAC documentation](https://dirac.readthedocs.io/en/latest/UserGuide/GettingStarted/UserJobs/JDLReference/index.html).
 
 = DIRAC Job Execution Environment =
 
@@ -132,14 +132,14 @@ It is recommended that you run one of your jobs locally while you have the DIRAC
 = Advanced job management =
 For any real work, we recommend that you develop your code against the DIRAC python API. Please also read the "Data Handling Within a Job" section before you produce any kind of data to be stored on a storage element (SE). We generally encourage to use DIRAC's inbuilt data management tools. 
 
-== Using the DIRAC API to submit a Job ==
+### Using the DIRAC API to submit a Job ###
 
 An example of a hello world job can be found 
 [here](https://github.com/ic-hep/DIRAC-tools/blob/master/user/hello_world_job.py). <br>
 Another example with more options: [Options!](https://github.com/ic-hep/DIRAC-tools/blob/master/user/job_with_more_options.py). You will also need [this](https://github.com/ic-hep/DIRAC-tools/blob/master/user/testapi.sh) shell script which is used as an executable within the example. <br>
 The corresponding section in the DIRAC user guide can be found [here](http://dirac.readthedocs.io/en/latest/UserGuide/GettingStarted/UserJobs/DiracAPI/index.html) and the Job API [here](https://dirac.readthedocs.io/en/latest/CodeDocumentation/Interfaces/API/Job.html).
 
-== Selecting a site platform ==
+### Selecting a site platform ###
 
 Currently most sites are providing either Rocky 9 or Alma 9 on their WNs, commonly referred to as 'EL9' ('Enterprise Linux 9') in DIRAC. A few sites are still providing either EL7 or EL8 based WNs, to select those, you can use:
 
@@ -160,7 +160,7 @@ j = Job(backend=Dirac())
 j.backend.settings['Platform'] = "EL9"
 </pre>
 
-== Advanced Site/CE selection ==
+### Advanced Site/CE selection ###
 
 If you want to run at a specific subset of available sites for your VO, you can specify a list of Sites
 using the usual Site clause with a list:
@@ -177,7 +177,7 @@ GridCE = {"ceprod05.grid.hep.ph.ic.ac.uk", "ceprod06.grid.hep.ph.ic.ac.uk"};
 
 Note that selecting an invalid combination of Sites & CEs may result in your job staying in the waiting state forever.
 
-= Basic data management =
+### Basic data management ###
 
 Note: If you are ready to run some real workloads, please see the [data handling](https://github.com/ic-hep/gridpp-dirac-users/wiki/Data-Handling-within-a-Job) within a job section on how to best handle your outputs.
 
@@ -226,7 +226,6 @@ Remove all replicas (?):
 dirac-dms-remove-files  /gridpp/user/f/firstname.lastname/myfile.txt
 </pre>
 
-<hr> 
 Using the asynchronous files transfer tools.  <br>
 Replicate a file to a given SE:
 <pre>
@@ -246,24 +245,24 @@ Resetting a transfer (this will only resubmit the failed transfers:
 dirac-rms-request --Reset [transferid]
 </pre>
 
-=== Metadata ===
+###  Metadata ###
 The DIRAC File Catalog allows you to associate metadata with your files. You can find a basic introduction here:
 [DIRAC File Catalogue Metadata](https://github.com/ic-hep/gridpp-dirac-users/wiki/Notes-on-using-Metadata)
 <br>Note that currently metadata is not heavily used, please report any bugs to us, so we can try to fix them.
 
-=Input and Output data handling within a job= 
+### Input and Output data handling within a job ###
 
-Please see the documentation here: [[DIRAC_Data_Handling_within_a_Job]]
+Please see the documentation here: [Data handling](https://github.com/ic-hep/gridpp-dirac-users/wiki/Data-Handling-within-a-Job)
 
-=Advanced Topics=
+### Advanced Topics ###
 
-== Experimental GPU Support ==
+**Experimental GPU Support**
 
-For details of how to use GPUs with DIRAC see [[ GPU Support ]]
+For details of how to use GPUs with DIRAC see [Note on GPU support](https://github.com/ic-hep/gridpp-dirac-users/wiki/Notes-on-GPUs-on-DIRAC)
 
-=DIRAC command reference=
-DIRAC command reference on [ReadTheDocs](https://dirac.readthedocs.io/en/latest/)
+**DIRAC command reference**
 
-<br />
-<hr>
+DIRAC command reference on [ReadTheDocs](https://dirac.readthedocs.io/en/latest/UserGuide/index.html)
+
+
 Back to [Home](https://github.com/ic-hep/gridpp-dirac-users/wiki).
