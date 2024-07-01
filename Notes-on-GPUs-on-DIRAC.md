@@ -4,7 +4,7 @@
 * The worker nodes only have a minimal software stack installed. Your job environment will need to provide Cuda support using something like Anaconda, or perhaps by means of a container image.
 * If you require support please email lcg-site-admin at imperial.ac.uk.
 
-== Anaconda Example Using DIRAC ==
+**Anaconda Example Using DIRAC**
 
 The following example is based on the [https://www.anaconda.com/ Anaconda] python distribution and some familiarity with this is probably desirable.
 Through Anaconda we can obtain "cudatoolkit" which provides support for the GPU and "numba" which is python library that you can use to make use of the GPU.
@@ -51,9 +51,8 @@ print(cuda.gpus)
 
 If we submit the job and look at the last bit of our output:
 
-<pre>
-<Managed Device 0>
-</pre>
+```<Managed Device 0>```
+
 
 We can see that we can access our GPU using python.
 
