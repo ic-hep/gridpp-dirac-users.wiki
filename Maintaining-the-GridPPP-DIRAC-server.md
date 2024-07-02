@@ -14,6 +14,8 @@ killall -SIGHUP runsvdir
 source bashrc
 runsvdir /opt/dirac/startup &
 </pre>
+To restart a component:
+```runsvctrl t /opt/dirac/startup/Transformation_InputDataAgent/```
 
 ### Updating the DIRAC install ###
 Note: dirac01 and dirac02 should always run the same version of the DIRAC software. Whatever you do it helps having a clean shell without the cursed bashrc having been invoked. <br>
@@ -29,6 +31,8 @@ and the GridPP module
 <pre>
 cd /opt/dirac/GridPPDIRAC
 git status
+(fix any issues)
+git fetch
 git pull
 find . -iname '*.pyo' -delete
 [restart dirac]
@@ -55,6 +59,12 @@ The pilot version is specified here: Operations -> GridPP -> Pilot <br>
 9. install from your local branch: pip install -e DIRAC[server] (for UI: pip install -e DIRAC)
 10. install the rest of it: pip install -e GridPPDIRAC;  pip install -e WebAppDIRAC
 </pre>
+
+### Testing pilot code ###
+Under Operations/GridPP/Pilot set (substitute repo and branch as needed)
+
+```pilotRepo = https://github.com/sfayer/Pilot.git```                                                                                                                                                                         
+```pilotRepoBranch = sysconfgix```
 
 
 ### Check the logs ###
