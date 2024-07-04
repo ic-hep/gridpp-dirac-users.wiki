@@ -66,12 +66,47 @@ Under Operations/GridPP/Pilot set (substitute repo and branch as needed)
 ```pilotRepo = https://github.com/sfayer/Pilot.git```                                                                                                                                                                         
 ```pilotRepoBranch = sysconfgix```
 
+### Fix a broken database entry ###
+List the _directory_ the suspicious file is in via dirac-dms-filecatalog-cli, and take a note of the DirID:
+<pre>
+FC:/> ls /lz/data/raw/SR3/202405/lz_202405271637_016490/
+Error: Server error while serving listDirectory: File entry for 'lz_202405271637_016490_000907_raw.root' is corrupt (DirID 2614189), please contact the catalog administrator
+</pre>
+
+On diracdb:
+<pre>
+mysql
+use FileCatalogDB
+select * from FC_Files where DirID=2614189 and FileName='lz_202405271637_016490_000907_raw.root';
++----------+---------+-----------+-----+-----+--------+----------------------------------------+
+| FileID   | DirID   | Size      | UID | GID | Status | FileName                               |
++----------+---------+-----------+-----+-----+--------+----------------------------------------+
+| 65222228 | 2614189 | 106886688 | 182 |  24 |      1 | lz_202405271637_016490_000907_raw.root |
++----------+---------+-----------+-----+-----+--------+----------------------------------------+
+
+If there is more than one, just delete the higher numbered ones:
+delete from FC_Files where FileID = 65222238;
+
+insert a dummy entry (use FileID from previous command, GUID can stay the same, but don't forget the last step where the file is deleted!):
+MariaDB [FileCatalogDB]> insert into FC_FileInfo VALUES(65222228, 'd0ee8cfd-d20a-4213-90a6-d0fcfbf7622d', '0000000', 'Adler32', 'File', NOW(), NOW(), 509);
+</pre>
+
+Usually there is no actual file associated with the corrupted entry, so the catalogue entry should be deleted using dirac-dms-filecatalog-cli:
+
+<pre>
+FC:/> ls /lz/data/raw/SR3/202405/lz_202405271637_016490/lz_202405271637_016490_000907_raw.root
+-rwxrwxr-x 0 lzproddatatransfer.grid.hep.ph.ic.ac.uk lz_production 106886688 2024-05-29 14:45:07 lz_202405271637_016490_000907_raw.root
+FC:/> rm /lz/data/raw/SR3/202405/lz_202405271637_016490/lz_202405271637_016490_000907_raw.root
+</pre>
+
+```dirac-dms-remove-files  /lz/data/raw/SR3/202405/lz_202405271637_016490/lz_202405271637_016490_000907_raw.root``` will also work.
+
 
 ### Check the logs ###
 Looking at a specific SiteDirector: <br>
-tail -f startup/WorkloadManagement_SiteDirectorGridPP/log/current <br>
-Local DIRAC code: <br>
-tail -f /opt/dirac/startup/Configuration_AutoBdii2CSAgent/log/current <br>
+tail -n 100 -f /opt/dirac/startup/WorkloadManagement_SiteDirectorGridPP/log/current <br>
+GridPPDIRAC code: <br>
+tail -n 100 -f /opt/dirac/startup/Configuration_AutoBdii2CSAgent/log/current <br>
 
 
 ### Adding a new VO ###
