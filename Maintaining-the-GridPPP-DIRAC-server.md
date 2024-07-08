@@ -101,6 +101,16 @@ FC:/> rm /lz/data/raw/SR3/202405/lz_202405271637_016490/lz_202405271637_016490_0
 
 ```dirac-dms-remove-files  /lz/data/raw/SR3/202405/lz_202405271637_016490/lz_202405271637_016490_000907_raw.root``` will also work.
 
+### More database fun ###
+How to list all  zero length files with full LFN for a given user group
+<pre>
+SELECT CONCAT(CONCAT(DirName, "/"), FileName) as LFN FROM FC_Files INNER JOIN FC_DirectoryLevelTree ON FC_Files.DirID = FC_DirectoryLevelTree.DirID WHERE FC_Files.GID=5 AND FC_Files.Size = 0;
+</pre>
+
+How to write database output to a file
+<pre>
+MariaDB [FileCatalogDB]>\T myout.txt [enter]
+</pre>
 
 ### Check the logs ###
 Looking at a specific SiteDirector: <br>
