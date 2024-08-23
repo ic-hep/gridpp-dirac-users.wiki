@@ -70,6 +70,7 @@ If you don't already have a valid proxy you should create one:
 
 <pre>
 source diracos/diracosrc
+(or source /cvmfs/dirac.egi.eu/dirac/bashrc_gridpp if using the cvmfs ui)
 dirac-proxy-init -g [your_vo_goes_here]_user (e.g. dirac-proxy-init -g comet.j-parc.jp_user -M)
 </pre>
 
