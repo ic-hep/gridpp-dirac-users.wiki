@@ -33,6 +33,11 @@ For the pre-prod server (optional):
 | gridpp | https://iam.grid.hep.ph.ic.ac.uk/ | d19ac001-1c1c-4444-1c1c-d19ac000001 |
 | lz  | https://iam.grid.hep.ph.ic.ac.uk/ | d19ac001-1c1c-4444-1c1c-d19ac000006 |
 
+For the DIRAC certification instance at CERN:
+| VO | IAM | ClientID |
+| --- | --- | --- |
+| gridpp | https://iam.grid.hep.ph.ic.ac.uk/ | d19ac004-1c1c-4444-1c1c-d19ac000001
+
 
 ### Notes on ARC6 ###
 
