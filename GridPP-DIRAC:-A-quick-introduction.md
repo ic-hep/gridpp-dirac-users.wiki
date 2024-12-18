@@ -49,7 +49,7 @@ curl -LO https://github.com/DIRACGrid/DIRACOS2/releases/download/2.42/DIRACOS-Li
 bash DIRACOS-Linux-$(uname -m).sh
 rm DIRACOS-Linux-$(uname -m).sh
 source diracos/diracosrc
-pip install DIRAC==8.0.48
+pip install DIRAC==8.0.60
 dirac-proxy-init -x -N
 (ignore the message about "No CRL files found" - these will be installed with the next step)
 dirac-configure -F -S GridPP -C dips://dirac01.grid.hep.ph.ic.ac.uk:9135/Configuration/Server -I
