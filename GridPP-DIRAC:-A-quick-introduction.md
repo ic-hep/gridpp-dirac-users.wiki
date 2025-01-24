@@ -45,7 +45,7 @@ Connection to dirac01.grid.hep.ph.ic.ac.uk 9135 port [tcp/*] succeeded!
 <pre>
 mkdir dirac_ui
 cd dirac_ui
-curl -LO https://github.com/DIRACGrid/DIRACOS2/releases/download/2.42/DIRACOS-Linux-x86_64.sh
+curl -LO https://github.com/DIRACGrid/DIRACOS2/releases/latest/download/DIRACOS-Linux-x86_64.sh
 bash DIRACOS-Linux-$(uname -m).sh
 rm DIRACOS-Linux-$(uname -m).sh
 source diracos/diracosrc
