@@ -6,7 +6,10 @@ Example: Testing the branch 'comdirac_merge' against diracdev.
 
 <pre>
 git clone git@github.com:ic-hep/DIRAC.git
+# make sure I start from upstream code
 cd DIRAC
+git remote add upstream https://github.com/DIRACGrid/DIRAC.git
+git fetch upstream
 git checkout comdirac_merge
 cd ..
 curl -LO https://github.com/DIRACGrid/DIRACOS2/releases/latest/download/DIRACOS-Linux-$(uname -m).sh
