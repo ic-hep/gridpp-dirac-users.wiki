@@ -1,6 +1,8 @@
 The GridPP DIRAC instance has been in production for a good number of years now; as it is common most publications date from the time the GridPP DIRAC instance was new.
 
 ### Talks ###
+* Bauer D, Fayer S, DIRAC Workshop 2025, [GridPP DIRAC Status](https://indico.cern.ch/event/1433941/contributions/6650542/)
+* Bauer D, Fayer S, Martyniak J DIRAC Workshop 2024, [GridPP DIRAC Status](https://indico.cern.ch/event/1341205/timetable/#9-gridpp)
 * Bauer D, Fayer S, Martyniak J, DIRAC and RUCIO Workshop 2023, [GridPP DIRAC Status](https://indico.cern.ch/event/1252369/contributions/5515387/)
 * Bauer D, Fayer S, GridPP 48 (Aug 2022), [DIRAC Update](https://indico.cern.ch/event/1169160/contributions/4990491/)
 * Bauer D, Fayer S, Martyniak J, DIRAC Workshop 2022, [GridPP DIRAC Status](https://indico.cern.ch/event/1107386/contributions/4846360/)
