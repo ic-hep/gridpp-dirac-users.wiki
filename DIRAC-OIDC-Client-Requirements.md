@@ -1,6 +1,6 @@
 Note: Some of these parameters are the default values and are just listed for completeness.
 
-<h3>Main</h3>
+### Main
 
 | Parameter  | Value |
 | ------------- | ------------- |
@@ -11,7 +11,7 @@ Note: Some of these parameters are the default values and are just listed for co
 | Redirect URIs | https://dirac.gridpp.ac.uk:8443/DIRAC/loginComplete |
 | Contacts | Your email address |
 
-<h3>Credentials</h3>
+### Credentials
 **Note: If you accidentally recreate any secrets, you must let the DIRAC administrators know immediately!**
 <br><br>
 
@@ -23,7 +23,7 @@ Note: Some of these parameters are the default values and are just listed for co
 | Registration Access Token (Regenerate) | A button *not* to click |
 | Public key set | By URI (leave default) |
 
-<h3>Scopes</h3>
+### Scopes
 This might change as the way DIRAC uses tokens evolves. We assume the IAM_JWT_DEFAULT_PROFILE=wlcg
  is set.
 <br><br>
@@ -35,10 +35,10 @@ This might change as the way DIRAC uses tokens evolves. We assume the IAM_JWT_DE
 | Up scoping | Is Allowed |
 
 
-<h3>Grant Types</h3>
+### Grant Types
 The following grant types are used: authorization_code, client_credentials, refresh_token, urn:ietf:params:oauth:grant-type:token-exchange
 
-<h3>Tokens</h3> 
+### Tokens
 
 | Section | Value |
 | ------- | ----- |
@@ -49,11 +49,11 @@ The following grant types are used: authorization_code, client_credentials, refr
 
 No other settings in this section are set.
 
-<h3>Crypto</h3>
+### Crypto
 Not used. Leave as is.
 
-<h3>Other info</h3>
+### Other info
 Not used. Leave as is.
 
-<h3>Owners</h3>
+### Owners
 Not used. Leave as is.
