@@ -58,6 +58,7 @@ The pilot version is specified here: Operations -> GridPP -> Pilot <br>
 8. If there are any un-merged changes, check out the original files first, as otherwise pip tries (and often fails) to be clever with the versions. Stash the changed files if necessary.
 9. install from your local branch: pip install -e DIRAC[server] (for UI: pip install -e DIRAC)
 10. install the rest of it: pip install -e GridPPDIRAC;  pip install -e WebAppDIRAC
+11. restart DIRAC: runsvdir /opt/dirac/startup &
 </pre>
 
 ### Testing pilot code ###
