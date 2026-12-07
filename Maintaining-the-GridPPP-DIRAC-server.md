@@ -137,7 +137,7 @@ Systems -> WorkLoadManagement -> Production -> Agents: add folder SiteDirectorLz
 
 Make a SiteDirector (from a DIRAC ui): <br>
 <pre>
-source bashrc
+source diracos/diracosrc
 dirac-proxy-init -g dirac_admin
 dirac-admin-sysadmin-cli --host dirac01.grid.hep.ph.ic.ac.uk
 [dirac01.grid.hep.ph.ic.ac.uk]> install agent WorkloadManagement SiteDirectorLsst -m SiteDirector
@@ -145,7 +145,6 @@ agent WorkloadManagement_SiteDirectorLsst is installed, runit status: Run
 </pre>
 
 Restart the UsersAndGroups Agent to populate the new groups.<br/>
-Once the VO configuration is complete restart the BDII2CS agent. <br/>
 In fact it's probably best to restart DIRAC and to be done with it... </br> 
 
 (Obsolete in v7r3) Upload a pilot proxy (on dirac01 as 'dirac'): <br>
@@ -194,15 +193,10 @@ dirac-proxy-init -g dirac_admin <br>
 dirac-admin-allow-site LCG.RAL-LCG2.uk "Test" <br>
 dirac-admin-ban-site LCG.RAL-LCG2.uk "Test" <br>
 
-* Ban a CE, rather than a site
- * Systems ->Configuration -> Agents -> AutoBdii2CSAgent -> BannedCEs
- * Restart the AutoBdii2CSAgent
-
-
 ### Install a new database/service etc ###
 On a dirac UI of your choice...
 <pre>
-source bashrc
+source diracos/diracosrc
 dirac-proxy-init -g dirac_admin
 dirac-admin-sysadmin-cli --host dirac01.grid.hep.ph.ic.ac.uk
 [dirac01.grid.hep.ph.ic.ac.uk]> install db InstalledComponentsDB
