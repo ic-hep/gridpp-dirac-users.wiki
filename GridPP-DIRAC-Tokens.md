@@ -11,7 +11,7 @@ For the production server:
 -----|------------|-----------|
 | gridpp | https://iam.grid.hep.ph.ic.ac.uk/ | d19ac000-1c1c-4444-1c1c-d19ac000001 |
 | cernatschool.org | https://iam.grid.hep.ph.ic.ac.uk/ | d19ac000-1c1c-4444-1c1c-d19ac000002 | 
-| comet.j-parc.jp | https://iam.grid.hep.ph.ic.ac.uk/ | d19ac000-1c1c-4444-1c1c-d19ac000003 |
+| comet.j-parc.jp | https://iam-comet.grid.hep.ph.ic.ac.uk/ | e207ba4f-ddcd-49be-8b69-88a246e9e3a9 |
 | eucliduk.net | https://iam.grid.hep.ph.ic.ac.uk/ | d19ac000-1c1c-4444-1c1c-d19ac000004 |
 | hyperk.org |  https://iam.grid.hep.ph.ic.ac.uk/ | d19ac000-1c1c-4444-1c1c-d19ac000005|
 | lz | https://iam.grid.hep.ph.ic.ac.uk/ | d19ac000-1c1c-4444-1c1c-d19ac000006 |
